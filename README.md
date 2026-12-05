@@ -93,6 +93,8 @@ src/medinav/
 app/              Streamlit prototype (delivery replay, agent comparison, results dashboard)
 tests/            unit tests
 runs/             created by training: models, learning curves, results
+                  (runs/env_v1, runs/env_v2_room: results of earlier environment versions, kept
+                  for the iteration story in docs/how_it_works.md; their models are not included)
 ```
 
 ## How the work maps to the assignment spec
@@ -122,9 +124,3 @@ runs/             created by training: models, learning curves, results
 - **Config mistakes** (missing file, bad YAML, unknown label, unknown env setting) give a one-line error.
 - **Parallel training.** Each process is capped at 2 CPU threads (`OMP_NUM_THREADS`), so several `train --only <algo>` commands can run side by side on one laptop.
 - **Tests.** `tests/test_core.py` covers the environment, planning and statistics. `tests/test_extended.py` covers reward continuity, every deep algorithm (train → save → load → act), ensembles, error handling, configs and tuning.
-
-## Things to check yourselves (for Q&A)
-
-- The Part A hyper-parameters are sensible starting points, not tuned results. The tuned settings in `configs/part_b.yaml` come from `runs/tuning/*/summary.json`.
-- Your fact sheet is in `runs/part_b/results/factsheets/`. It has the numbers for your own algorithms; the interpretation is yours to write.
-- Every module starts with a comment explaining *why* it exists. Each member should be able to explain their algorithm file line by line and change a hyper-parameter live.
