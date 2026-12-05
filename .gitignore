@@ -11,3 +11,8 @@ logs/
 
 # Leftover runtime folders of the retired warehouse app (permission-restricted; safe to delete by hand)
 autonomous-robot-navigation-rl/
+
+# Archived environment versions keep their results only (tables, figures), not trained models
+runs/env_*/**/*.zip
+runs/env_*/**/*.npy
+runs/env_*/**/*.db
